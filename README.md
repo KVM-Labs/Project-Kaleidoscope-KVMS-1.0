@@ -41,6 +41,17 @@ No extension needed. Open [`web-vault/kaleidoscope-glyph/glyph.html`](web-vault/
 
 ---
 
+## 🌐 Applications & Ecosystem Use Cases
+
+Because **KVMS-1.0 / Kaleidoscope Glyph** turns any standard-looking PNG image into a self-contained, password-encrypted, zero-cloud vault (`kvGl` / `KGLYPH2`), the standard can be applied across very different areas of everyday life—anywhere people want to store, carry, or share sensitive data without relying on accounts or cloud servers:
+
+* **AI Memory & Cross-Model Context (Live):** Carry project rules, coding preferences, and compressed chat histories across ChatGPT, Claude, Gemini, or built-in offline WebGPU models—cutting token usage by ~99% without storing conversations in a cloud database.
+* **Portable Encrypted "Digital Cash" Vouchers (Proposed Blueprint):** Lock a single-use EVM burner wallet funded with USDC on Base inside a `kvGl` PNG using Argon2id + AES-256-GCM and a 6-word EFF Diceware passphrase. Send the uncompressed PNG and passphrase over separate channels for private peer-to-peer tips, gifts, or chat transfers without exposing your main wallet history (`0x...`) or needing the recipient's address up front. *(See [`docs/BLUEPRINT-digital-cash-vouchers.md`](docs/BLUEPRINT-digital-cash-vouchers.md) for the full architecture and security specification.)*
+* **Personal Emergency & Travel "In Case of Emergency" (ICE) Cards:** Keep encrypted copies of passport numbers, insurance policies, emergency contacts, or recovery codes inside an innocent-looking image saved on your phone, USB keychain, or emailed to yourself as a raw file—accessible offline anywhere in the world.
+* **Journalism, Legal & Field Research Notes:** Seal confidential interview transcripts, source notes, or audit logs inside abstract art PNGs for offline storage or cross-device transfer without leaving traces on third-party sync services.
+* **Creative Writing, Worldbuilding & Game Saves:** Export story bibles, tabletop campaign lore, or local-first browser game states as shareable, password-protected visual artifacts instead of maintaining user accounts or backend servers.
+* **Family Time Capsules & Personal Letters:** Seal private letters, milestone notes, or instructions inside procedural art glyphs meant to be unlocked years later with a shared family passphrase—requiring zero active subscriptions or servers to stay readable.
+
 ## For AI Platforms & Developers (`KVMS-1.0` Open Standard)
 
 **Kaleidoscope Glyph** is built as a vendor-neutral, open specification (`KVMS-1.0`) for private, user-held AI memory. AI chat interfaces, local LLM frontends, and privacy-focused platforms can import and export KVMS PNG glyphs (the current file format is KGLYPH2, see the [format spec](docs/SPEC-kglyph2.md)) so users carry their own encrypted context without central server storage overhead.
