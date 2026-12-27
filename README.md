@@ -3,13 +3,13 @@
 # Project Kaleidoscope (KVMS-1.0)
 ## A Universal, High-Density Visual Data Standard for Offline AI Context Restoration 
 
-<a href="https://doi.org/10.5281/zenodo.24238012"><img src="docs/doi-badge.svg" alt="DOI: 10.5281/zenodo.24238012" /></a>
+<a href="https://doi.org/10.5281/zenodo.24238011"><img src="docs/doi-badge.svg" alt="DOI: 10.5281/zenodo.24238011" /></a>
 
-**Try it now, no install:** [Vault 3 (Kaleidoscope Glyph)](https://kvm-labs.github.io/vault3/) · [All vaults](https://kvm-labs.github.io/vaults/) · [Project website](https://kvm-labs.github.io/)
+**Try it now, no install:** [Vault 3 (Kaleidoscope Glyph)](https://kvm-labs.github.io/vault/) · [All vaults](https://kvm-labs.github.io/vaults/) · [Project website](https://kvm-labs.github.io/)
 
 **Kaleidoscope Glyph** by KVM Labs is a free, private tool that saves your AI chat memory as an encrypted picture (a "Memory Glyph") on your own device, so you can resume the conversation later with any AI. Nothing is uploaded. Keywords: AI memory, AI context, save chat state, encrypted image, offline, local-first, privacy.
 
-Project Kaleidoscope is a privacy-first, zero-cloud browser extension engineered to establish a universal standard for cross-browser human-AI interaction. It eliminates AI context-loss and reduces cloud data-center server strains by allowing users to compress, locally encrypt (AES-256-GCM), and render deep AI chat histories into a highly compact visual image file (a "Memory Glyph") that resembles abstract art. 
+Project Kaleidoscope is a privacy-first, zero-cloud browser extension engineered to establish a universal standard for cross-browser human-AI interaction. It is designed to reduce AI context loss by letting users compress, locally encrypt (AES-256-GCM), and render deep AI chat histories into a highly compact visual image file (a "Memory Glyph") that resembles abstract art. 
 
 <p align="center">
   <img src="docs/sample-art-glyph.png" alt="Project Kaleidoscope Sample Memory Glyph" width="320" />
@@ -17,7 +17,7 @@ Project Kaleidoscope is a privacy-first, zero-cloud browser extension engineered
   <em>Sample 512×512 Encrypted Memory Glyph (KVMS-1.0)</em>
 </p>
 
-When a user drops their 50KB custom PNG back into a fresh, blank multimodal AI interface, the universal browser extension aligns the visual matrix, prompts for a passkey PIN, and instantly rehydrates the AI's cognitive context offline.
+To pick up where you left off, open the PNG with **Import / restore** in the extension (or in Glyph Forge), type your passkey, and the notes are decrypted offline as a plain-text prompt you can review and paste into a fresh AI chat.
 
 ---
 
@@ -45,7 +45,7 @@ No extension needed. Open [`web-vault/kaleidoscope-glyph/glyph.html`](web-vault/
 
 Because **KVMS-1.0 / Kaleidoscope Glyph** turns any standard-looking PNG image into a self-contained, password-encrypted, zero-cloud vault (`kvGl` / `KGLYPH2`), the standard can be applied across very different areas of everyday life—anywhere people want to store, carry, or share sensitive data without relying on accounts or cloud servers:
 
-* **AI Memory & Cross-Model Context (Live):** Carry project rules, coding preferences, and compressed chat histories across ChatGPT, Claude, Gemini, or built-in offline WebGPU models—cutting token usage by ~99% without storing conversations in a cloud database.
+* **AI Memory & Cross-Model Context (Live):** Carry project rules, coding preferences, and compressed chat histories across ChatGPT, Claude, Gemini, or built-in offline WebGPU models. In one illustrative test, sending filtered notes instead of the full history cut input tokens by about 99% (whitepaper, Section 2.5), and nothing is stored in a cloud database.
 * **Portable Encrypted "Digital Cash" Vouchers (Proposed Blueprint):** Lock a single-use EVM burner wallet funded with USDC on Base inside a `kvGl` PNG using Argon2id + AES-256-GCM and a 6-word EFF Diceware passphrase. Send the uncompressed PNG and passphrase over separate channels for private peer-to-peer tips, gifts, or chat transfers without exposing your main wallet history (`0x...`) or needing the recipient's address up front. *(See [`docs/BLUEPRINT-digital-cash-vouchers.md`](docs/BLUEPRINT-digital-cash-vouchers.md) for the full architecture and security specification.)*
 * **Personal Emergency & Travel "In Case of Emergency" (ICE) Cards:** Keep encrypted copies of passport numbers, insurance policies, emergency contacts, or recovery codes inside an innocent-looking image saved on your phone, USB keychain, or emailed to yourself as a raw file—accessible offline anywhere in the world.
 * **Journalism, Legal & Field Research Notes:** Seal confidential interview transcripts, source notes, or audit logs inside abstract art PNGs for offline storage or cross-device transfer without leaving traces on third-party sync services.
@@ -66,6 +66,8 @@ This is how the repository is organized. To try the extension you only need the 
 Project-Kaleidoscope-KVMS-1.0/
 ├── README.md                <- this file
 ├── LICENSE                  <- MIT license text
+├── SECURITY.md              <- how to report a security problem
+├── .zenodo.json             <- citation details used by Zenodo
 ├── WHITEPAPER.md            <- the research paper (ideas, design, security model)
 ├── extension/               <- the browser extension (load THIS folder)
 │   ├── manifest.json
@@ -80,8 +82,11 @@ Project-Kaleidoscope-KVMS-1.0/
 │   └── ui/
 │       ├── popup.html
 │       ├── popup.js
-│       └── canvas_renderer.html
-├── web-vault/               <- two working pages (open index.html in a browser)
+│       ├── canvas_renderer.html
+│       ├── canvas_renderer.js
+│       ├── restore.html
+│       └── restore.js
+├── web-vault/               <- three working tools (open them in a browser)
 │   ├── README.md
 │   ├── glyph-forge/
 │   │   └── index.html       <- save notes as a flower glyph, restore them as an AI prompt
@@ -92,6 +97,7 @@ Project-Kaleidoscope-KVMS-1.0/
     ├── README.md            <- guide to the documents below
     ├── SPEC-glyph-forge.md  <- the Glyph Forge file format as it works today
     ├── SPEC-pixel-vault.md  <- the Pixel Vault file format as it works today
+    ├── SPEC-kglyph2.md      <- the Kaleidoscope Glyph (KGLYPH2) file format
     ├── (concept documents: pitch, proposal, case study, blueprints)
     └── archive/             <- older copies kept for reference
 ```
@@ -127,7 +133,7 @@ To load and test this prototype extension locally inside your preferred modern w
 2. Click the Kaleidoscope icon (under the puzzle-piece Extensions menu) in your browser toolbar to open the small popup window.
 3. Enter your local secure validation passkey PIN and select your preferred visual camouflage layout style (e.g., Bauhaus Abstract Art).
 4. Click **Export**. The chat is encrypted on your own computer and saved as `memory-glyph.png`. Keep it as a raw file: re-saving, resizing or posting it online can erase the hidden data.
-5. To read it again, open `web-vault/glyph-forge/index.html` in your browser, choose the PNG and type the same passkey. (A restore button inside the extension is not built yet.)
+5. To read it again, click **Import / restore** in the extension popup (or open `web-vault/glyph-forge/index.html`), choose the PNG and type the same passkey. You get a plain-text prompt to review and copy; the extension does not paste it into a chat for you.
 
 ---
 
@@ -138,7 +144,7 @@ This software is a proof-of-concept prototype provided "as-is" for educational, 
 
 ### License
 
-Two licenses apply, matching the Zenodo record (DOI 10.5281/zenodo.24238012):
+Two licenses apply, matching the Zenodo record (DOI 10.5281/zenodo.24238011, all versions):
 
 * **Software** (`extension/`, `web-vault/`): MIT License, text below and in `LICENSE`.
 * **Paper and documents** (`WHITEPAPER.md`, `docs/`): [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/). You may reuse them if you credit KVM Labs.
@@ -160,5 +166,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

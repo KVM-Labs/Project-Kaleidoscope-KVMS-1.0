@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="194" height="20" role="img" aria-label="DOI: 10.5281/zenodo.24238012">
+<svg xmlns="http://www.w3.org/2000/svg" width="194" height="20" role="img" aria-label="DOI: 10.5281/zenodo.24238011">
 <linearGradient id="s" x2="0" y2="100%">
 <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
 <stop offset="1" stop-opacity=".1"/>
@@ -13,6 +13,6 @@
 </g>
 <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
 <text x="165" y="140" transform="scale(.1)" fill="#fff" textLength="210">DOI</text>
-<text x="1115" y="140" transform="scale(.1)" fill="#fff" textLength="1530">10.5281/zenodo.24238012</text>
+<text x="1115" y="140" transform="scale(.1)" fill="#fff" textLength="1530">10.5281/zenodo.24238011</text>
 </g>
 </svg>
