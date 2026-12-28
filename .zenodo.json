@@ -1,0 +1,11 @@
+{
+  "title": "Project Kaleidoscope (KVMS-1.0)",
+  "upload_type": "software",
+  "creators": [
+    { "name": "KVM Labs" }
+  ],
+  "description": "An open-source proof of concept for local-first, encrypted AI memory: AI chat notes are compressed, encrypted on the user's device (AES-256-GCM) and saved inside a PNG picture (a \"Memory Glyph\").",
+  "license": "MIT",
+  "keywords": ["ai-memory", "encryption", "local-first", "privacy", "steganography", "kaleidoscope-glyph"],
+  "notes": "Parts of the code were written with help from Claude, an AI assistant made by Anthropic."
+}
